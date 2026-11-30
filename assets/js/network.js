@@ -5,7 +5,7 @@
   if (!hero || !canvas) return;
   var ctx = canvas.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var nodes = [], edges = [], pulses = [], pointer = null, last = 0, W = 0, H = 0;
-  var stops = [[0,[43,56,90]],[.3,[70,40,140]],[.55,[150,40,150]],[.75,[225,72,45]],[.9,[245,165,36]],[1,[255,240,196]]];
+  var stops = [[0,[43,56,90]],[.3,[70,40,140]],[.55,[150,40,150]],[.75,[225,72,45]],[.9,[245,165,36]],[1,[201,127,0]]];
   function col(v, a) {
     v = Math.max(0, Math.min(1, v)); var k = 0;
     while (k < stops.length - 2 && v > stops[k + 1][0]) k++;

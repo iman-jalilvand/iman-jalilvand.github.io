@@ -8,7 +8,7 @@
 //   pubs     published work: [authors, title, venue, year, link]
 //   resume   id of the matching line on resume.html
 (function () {
-  var C = { i1: '#2B1C6E', i2: '#8C2290', i3: '#E1482D', i4: '#F5A524', i5: '#FFF0C4', sky: '#8FD3FF', line: '#2A3D57', muted: '#A9B6C8', text: '#ECF0F6', bg: '#0B1524' };
+  var C = { i1: '#2B1C6E', i2: '#8C2290', i3: '#E1482D', i4: '#F5A524', i5: '#C97F00', sky: '#2F7FC1', line: '#DCE1E8', muted: '#4A5668', text: '#0E1A2B', bg: '#FFFFFF' };
   var STYLE = 'redrawn';
 
   // ---------- SVG helpers ----------
