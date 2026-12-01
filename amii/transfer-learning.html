@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Two ML lessons in 5 minutes | Iman Jalilvand</title>
+  <title>Transfer learning in 5 minutes | Iman Jalilvand</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@
     .steps3 .n { width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--heat-1); color: #fff; font: 600 .95rem/1 var(--font-display); }
     .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; margin: 1rem 0; }
     .nums div { border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; }
-    .nums b { display: block; font: 600 clamp(1.15rem, 5vw, 1.5rem)/1.1 var(--font-display); color: var(--heat-1); white-space: nowrap; }
+    .nums b { display: block; font: 600 1.5rem/1.1 var(--font-display); color: var(--heat-1); }
     .nums span { font-size: .88rem; color: var(--muted); }
     .decide { width: 100%; border-collapse: collapse; font-size: .95rem; }
     .decide th, .decide td { text-align: left; padding: .55rem .5rem .55rem 0; vertical-align: top; }
@@ -45,34 +45,14 @@
     details p { margin: 0; color: var(--text); }
     .src { font-size: .88rem; color: var(--muted); }
     .note { margin-top: 2.4rem; font-size: .8rem; color: var(--muted); }
-    .jump { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 0 0 1.4rem; }
-    .jump a { display: block; padding: .75rem .9rem; border: 1px solid var(--line); border-radius: 10px; color: var(--text); text-decoration: none; line-height: 1.3; min-height: 44px; }
-    .jump a:hover, .jump a:focus-visible { border-color: var(--accent); }
-    .jump small { display: block; color: var(--muted); font-size: .82rem; }
-    .lessonhead { margin-top: 2.6rem; padding-top: 1.4rem; border-top: 2px solid var(--heat-1); }
-    .lessonhead .kicker { color: var(--heat-1); font-weight: 600; }
-    .lessonhead h2 { border: 0; padding: 0; margin: 0 0 .4rem; font-size: clamp(1.5rem, 5vw, 1.9rem); }
-    .flow { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .45rem; }
-    .flow li { padding: .65rem .9rem; border: 1px solid var(--line); border-radius: 10px; line-height: 1.45; }
-    .flow b { color: var(--heat-1); }
   </style>
 </head>
 <body>
 <main class="lesson" id="main">
   <a class="back" href="./">&lsaquo; Back</a>
-  <p class="kicker">Two short lessons · from my research</p>
-  <h1>Two ML lessons in 5 minutes</h1>
-  <p class="lead">Each lesson takes one idea from my published work, explains it for non-experts and ends with a quick check.</p>
-  <nav class="jump" aria-label="Lessons">
-    <a href="#tl">1 · Transfer learning<small>Reuse what a model already learned</small></a>
-    <a href="#llm">2 · Grounding an LLM coach<small>Feedback built on real data</small></a>
-  </nav>
-
-  <section class="lessonhead" id="tl">
-    <p class="kicker">Lesson 1</p>
-    <h2>Transfer learning</h2>
-  </section>
-  <p>Training a model from scratch is slow and expensive. Transfer learning lets a model start from what it already learned on a related task, so it learns the new one much faster.</p>
+  <p class="kicker">A short lesson · from my research</p>
+  <h1>Transfer learning in 5 minutes</h1>
+  <p class="lead">Training a model from scratch is slow and expensive. Transfer learning lets a model start from what it already learned on a related task, so it learns the new one much faster.</p>
 
   <p><b>By the end you can:</b></p>
   <ul class="goals">
@@ -111,7 +91,7 @@
     <tr><td>A different task, or very different data</td><td><b>Retrain</b> from scratch</td></tr>
   </table>
 
-  <h2>Check yourself: lesson 1</h2>
+  <h2>Check yourself</h2>
   <details>
     <summary>1. A model that spots defects on one factory line is moved to a second line with the same parts but different lighting. What would you do?</summary>
     <p><b>Fine-tune.</b> The task is the same, but the images look different. Starting from the trained model and adding some examples from the new line is faster than retraining.</p>
@@ -119,45 +99,6 @@
   <details>
     <summary>2. True or false: transfer learning just means copying the old model and using it unchanged.</summary>
     <p><b>False.</b> Copying is only the starting point. The model is then adjusted to the new task, which is where the time savings come from.</p>
-  </details>
-
-  <section class="lessonhead" id="llm">
-    <p class="kicker">Lesson 2</p>
-    <h2>Grounding an LLM coach</h2>
-  </section>
-  <p>A large language model (LLM) writes fluent advice, but on its own it only knows a general description of the task. Its feedback can sound right and still be generic, or simply wrong. Grounding means giving it the learner's real, measured data, so the advice is about what that person actually did.</p>
-
-  <p><b>By the end you can:</b></p>
-  <ul class="goals">
-    <li>Explain why an ungrounded LLM gives generic feedback</li>
-    <li>Name the parts of a grounded prompt</li>
-    <li>Read early results with the right amount of caution</li>
-  </ul>
-
-  <h2>A real example: coaching operators in mixed reality</h2>
-  <p>Trainees practise heating a plastic sheet with 15 heating zones in a HoloLens 2 headset, on top of a validated heat transfer simulation. After each run, an LLM coach gives feedback inside the headset. The design choices that make it specific:</p>
-  <ol class="flow">
-    <li><b>Real numbers in.</b> Every zone's target, actual temperature and error, plus energy and run time.</li>
-    <li><b>Memory.</b> The coaching from earlier runs in the same session, so it can track progress.</li>
-    <li><b>Named error levels.</b> From "good" (under 10 °C) to "critical" (40 °C or more), so the coach ranks problems instead of treating them all the same.</li>
-    <li><b>A fixed structure.</b> Zone analysis, energy and time, trend, then a strategy for the next run.</li>
-    <li><b>Short and kind.</b> A length limit that fits a headset panel, and a mentor's tone for first-time users.</li>
-  </ol>
-  <div class="nums">
-    <div><b>33.3 → 8.2 °C</b><span>average zone error, first to fourth run</span></div>
-    <div><b>6.5 / 7</b><span>"I could tell the AI had read my actual performance data"</span></div>
-  </div>
-  <p>One finding worth teaching: when two trainees over-applied earlier advice, the next coaching caught it and corrected them, because the session history was in the prompt. <b>The honest caveat:</b> this was six novices with no control group, so it shows promise, not proof.</p>
-  <p class="src">Jalilvand and Milani, <a href="https://doi.org/10.1007/978-3-032-30816-0_19">HCI International 2026 Posters</a>.</p>
-
-  <h2>Check yourself: lesson 2</h2>
-  <details>
-    <summary>1. Why did the coach's advice feel specific to each trainee?</summary>
-    <p><b>Because of what went into the prompt:</b> each trainee's own zone errors, energy and earlier runs. The model was not smarter; it had better information.</p>
-  </details>
-  <details>
-    <summary>2. Six trainees all improved with the coach. Does that prove the coach caused it?</summary>
-    <p><b>No.</b> Without a group trained the same way but with no coach, practice alone could explain part of the gain. A controlled comparison is the next step.</p>
   </details>
 
   <p class="note">© Iman Jalilvand. Figure from the published paper, used with attribution.</p>
