@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Transfer learning, explained | Iman Jalilvand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Unlisted micro-lesson. Phone first, about five minutes to read. */
+    .lesson { width: min(100% - 2rem, 680px); margin: 0 auto; padding: 1.4rem 0 2.4rem; }
+    .back { display: inline-block; font-size: .9rem; color: var(--muted); text-decoration: none; margin-bottom: 1.2rem; }
+    .back:hover { color: var(--accent); }
+    .kicker { font-size: .85rem; color: var(--muted); margin: 0 0 .4rem; }
+    .lesson h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); margin-bottom: .6rem; }
+    .lead { font-size: 1.08rem; color: var(--text); margin: 0 0 1.6rem; }
+    .lesson h2 { font-size: 1.3rem; margin: 2rem 0 .6rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+    .lesson p, .lesson li { line-height: 1.6; }
+    .goals { margin: 0; padding-left: 1.2rem; }
+    .goals li { margin-bottom: .3rem; }
+    .analogy { margin: 1rem 0; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 10px; }
+    .analogy b { color: var(--accent); }
+    figure { margin: 1rem 0; }
+    figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+    figcaption { font-size: .88rem; color: var(--muted); text-align: center; margin-top: .5rem; }
+    .steps3 { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+    .steps3 li { display: grid; grid-template-columns: 2rem 1fr; gap: .7rem; align-items: start; }
+    .steps3 .n { width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--heat-1); color: #fff; font: 600 .95rem/1 var(--font-display); }
+    .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; margin: 1rem 0; }
+    .nums div { border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; }
+    .nums b { display: block; font: 600 1.5rem/1.1 var(--font-display); color: var(--heat-1); }
+    .nums span { font-size: .88rem; color: var(--muted); }
+    .decide { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    .decide th, .decide td { text-align: left; padding: .55rem .5rem .55rem 0; vertical-align: top; }
+    .decide th { border-top: 1.5px solid var(--text); border-bottom: 1px solid var(--text); }
+    .decide td { border-bottom: 1px solid var(--line); }
+    .decide tr:last-child td { border-bottom: 1.5px solid var(--text); }
+    details { border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; margin: .7rem 0; }
+    summary { cursor: pointer; font-weight: 500; line-height: 1.5; }
+    details[open] summary { margin-bottom: .5rem; }
+    details p { margin: 0; color: var(--text); }
+    .src { font-size: .88rem; color: var(--muted); }
+    .note { margin-top: 2.4rem; font-size: .8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<main class="lesson" id="main">
+  <a class="back" href="./">&lsaquo; Back</a>
+  <p class="kicker">A five-minute lesson · from my research</p>
+  <h1>Transfer learning, explained</h1>
+  <p class="lead">Training a model from scratch is slow and expensive. Transfer learning lets a model start from what it already learned on a related task, so it learns the new one much faster.</p>
+
+  <p><b>By the end you can:</b></p>
+  <ul class="goals">
+    <li>Explain transfer learning in one sentence</li>
+    <li>Recognize when reusing a trained model makes sense</li>
+    <li>Choose between reusing, fine-tuning and retraining</li>
+  </ul>
+
+  <h2>The idea in one picture</h2>
+  <p class="analogy"><b>Think of an experienced operator</b> moving to a new production line. They don't relearn the job from zero. They keep what still applies, the safety habits and the feel for the process, and only learn what is different on the new line.</p>
+  <p>A model can do the same. The patterns it learned on one task are stored in its parameters. Instead of starting from random parameters, we start from those, and train only as much as the new task needs.</p>
+
+  <h2>A real example: heaters that share what they learn</h2>
+  <p>In my PhD I trained reinforcement learning agents to control the heaters in an industrial thermoforming oven, where a plastic sheet must be heated evenly before it is formed. With 15 heaters, one agent controlling everything learned too slowly. So each group of heaters got its own agent, and the agents reused learning instead of starting over.</p>
+  <figure>
+    <img src="../images/matrl-transfer.jpg" alt="Three-step diagram: a source model is trained, its parameters are transferred to individual target tasks, then experience is shared to a common target" width="1400" height="846" loading="lazy">
+    <figcaption>The three steps of transfer, from the published paper.</figcaption>
+  </figure>
+  <ol class="steps3">
+    <li><span class="n">1</span><span><b>Learn once.</b> Train a source model on one heating task.</span></li>
+    <li><span class="n">2</span><span><b>Copy the knowledge.</b> Give its parameters to the agents for the other heater zones, then let each one adjust.</span></li>
+    <li><span class="n">3</span><span><b>Share experience.</b> Pool what the agents learned into a shared target model.</span></li>
+  </ol>
+  <div class="nums">
+    <div><b>32%</b><span>less training time</span></div>
+    <div><b>Nearly 40%</b><span>less energy used</span></div>
+  </div>
+  <p class="src">Both compared with the same multi-agent method trained without transfer. Jalilvand et al., <a href="https://doi.org/10.1016/j.engappai.2026.114780">Engineering Applications of Artificial Intelligence, 2026</a>.</p>
+
+  <h2>When should you reuse a model?</h2>
+  <p>Ask one question first: <b>how close is the new situation to the one the model learned on?</b></p>
+  <table class="decide">
+    <tr><th>Situation</th><th>Good choice</th></tr>
+    <tr><td>Same task, same kind of data</td><td><b>Reuse</b> the model as is</td></tr>
+    <tr><td>Related task, or data that has shifted a little</td><td><b>Fine-tune</b>: start from the trained model, train a bit more</td></tr>
+    <tr><td>A different task, or very different data</td><td><b>Retrain</b> from scratch</td></tr>
+  </table>
+
+  <h2>Check yourself</h2>
+  <details>
+    <summary>1. A model that spots defects on one factory line is moved to a second line with the same parts but different lighting. What would you do?</summary>
+    <p><b>Fine-tune.</b> The task is the same, but the images look different. Starting from the trained model and adding some examples from the new line is faster than retraining.</p>
+  </details>
+  <details>
+    <summary>2. True or false: transfer learning just means copying the old model and using it unchanged.</summary>
+    <p><b>False.</b> Copying is only the starting point. The model is then adjusted to the new task, which is where the time savings come from.</p>
+  </details>
+
+  <p class="note">© Iman Jalilvand. Figure from the published paper, used with attribution.</p>
+</main>
+</body>
+</html>
